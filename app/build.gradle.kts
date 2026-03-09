@@ -15,8 +15,8 @@ android {
         applicationId = "com.qrscaner.qrmlc"
         minSdk = 33
         targetSdk = 36
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 25
+        versionName = "10.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
