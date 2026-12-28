@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,17 +11,16 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- 顶部标题 -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="光猫扫码助手"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"
-            android:gravity="center"
             android:layout_marginBottom="20dp"
-            android:letterSpacing="0.05" />
+            android:gravity="center"
+            android:letterSpacing="0.05"
+            android:text="@string/main_title"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
         <!-- 扫码模式提示卡片 -->
         <androidx.cardview.widget.CardView
@@ -43,78 +41,77 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <ImageView
                         android:layout_width="28dp"
                         android:layout_height="28dp"
-                        android:src="@drawable/ic_flashlight"
-                        android:contentDescription="智能识别图标"
-                        android:layout_marginEnd="12dp" />
+                        android:layout_marginEnd="12dp"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_qr_code" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📷 智能识别模式"
+                        android:text="@string/mode_title"
+                        android:textColor="@color/info"
                         android:textSize="17sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/info" />
-
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="自动识别并保存：\n• 光猫串码（16 位字母数字）\n• 机顶盒 MAC 地址（XX:XX:XX:XX:XX:XX）\n• 普通二维码（显示解析结果）"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
                     android:lineSpacingExtra="6dp"
-                    android:layout_marginTop="12dp" />
-
+                    android:text="@string/mode_description"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
             </LinearLayout>
-
         </androidx.cardview.widget.CardView>
 
         <!-- 手动添加和查看历史按钮 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:gravity="center"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
+            android:orientation="horizontal">
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/addSnBtn"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
-                android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:text="✏️ 手动添加"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:textColor="@color/white"
+                android:layout_weight="1"
                 android:background="@drawable/bg_btn_secondary"
                 android:elevation="4dp"
-                android:stateListAnimator="@null" />
+                android:stateListAnimator="@null"
+                android:text="@string/action_manual_add"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/historyListBtn"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
-                android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:text="📋 查看历史"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:textColor="@color/white"
+                android:layout_weight="1"
                 android:background="@drawable/bg_btn_secondary"
                 android:elevation="4dp"
-                android:stateListAnimator="@null" />
-
+                android:stateListAnimator="@null"
+                android:text="@string/action_history"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 已保存串码提示卡片 -->
+        <!-- 最近保存记录卡片 -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -127,16 +124,17 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:padding="18dp">
 
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/ic_flashlight"
-                    android:contentDescription="保存图标"
-                    android:layout_marginEnd="14dp" />
+                    android:layout_marginEnd="14dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_save" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -147,100 +145,85 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="最近保存的记录"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_secondary" />
+                        android:text="@string/latest_record_label"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/savedSnTextView"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="暂无保存记录"
-                        android:textSize="17sp"
-                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/no_saved_record"
                         android:textColor="@color/success"
-                        android:layout_marginTop="4dp" />
-
+                        android:textIsSelectable="true"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
             </LinearLayout>
-
         </androidx.cardview.widget.CardView>
 
-        <!-- 主操作按钮区域 -->
+        <!-- 主操作按钮 -->
         <LinearLayout
-            style="?android:attr/buttonBarStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
             android:gravity="center"
             android:orientation="horizontal">
 
-            <!-- 扫描二维码按钮 -->
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/scanBtn"
-                style="?android:attr/buttonBarButtonStyle"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_primary"
-                android:contentDescription="扫描二维码按钮"
-                android:minHeight="60dp"
-                android:text="🔍 扫描"
+                android:elevation="4dp"
+                android:stateListAnimator="@null"
+                android:text="@string/action_scan"
+                android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:elevation="4dp"
-                android:stateListAnimator="@null" />
+                android:textStyle="bold" />
 
-            <!-- 生成 WiFi 二维码按钮 -->
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/generateQrBtn"
-                style="?android:attr/buttonBarButtonStyle"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_marginStart="3dp"
                 android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_primary"
-                android:contentDescription="生成 WiFi 二维码按钮"
-                android:minHeight="60dp"
-                android:text="📱 生成"
+                android:elevation="4dp"
+                android:stateListAnimator="@null"
+                android:text="@string/action_generate"
+                android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:elevation="4dp"
-                android:stateListAnimator="@null" />
+                android:textStyle="bold" />
 
-            <!-- 连接 WiFi 按钮 -->
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/connect"
-                style="?android:attr/buttonBarButtonStyle"
                 android:layout_width="0dp"
                 android:layout_height="60dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_primary"
-                android:contentDescription="连接 WiFi 按钮"
-                android:minHeight="60dp"
-                android:text="📶 连接"
+                android:elevation="4dp"
+                android:stateListAnimator="@null"
+                android:text="@string/action_connect"
+                android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:elevation="4dp"
-                android:stateListAnimator="@null" />
-
+                android:textStyle="bold" />
         </LinearLayout>
-
 
         <!-- 扫描结果显示卡片 -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:foreground="?android:attr/selectableItemBackground"
-            android:minHeight="380dp"
+            android:minHeight="320dp"
             app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="20dp"
             app:cardElevation="8dp"
@@ -252,138 +235,217 @@
                 android:orientation="vertical"
                 android:padding="24dp">
 
-                <!-- 二维码图片显示区域 -->
                 <ImageView
                     android:id="@+id/qrCodeImageView"
                     android:layout_width="240dp"
                     android:layout_height="240dp"
                     android:layout_gravity="center"
                     android:layout_marginBottom="20dp"
-                    android:contentDescription="WiFi 二维码图片"
-                    android:scaleType="fitCenter"
-                    android:visibility="gone"
                     android:background="@drawable/scanner_frame"
-                    android:padding="12dp" />
+                    android:contentDescription="@string/qr_image_description"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/scannedTv"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:contentDescription="扫描结果显示区域"
                     android:gravity="start|top"
-                    android:lineSpacingExtra="8sp"
-                    android:longClickable="true"
-                    android:text="扫描结果将显示在此"
+                    android:lineSpacingExtra="8dp"
+                    android:minHeight="240dp"
+                    android:padding="8dp"
+                    android:text="@string/result_placeholder"
                     android:textColor="@color/text_primary"
                     android:textIsSelectable="true"
-                    android:textSize="16sp"
-                    android:textStyle="normal"
-                    android:padding="8dp" />
-
+                    android:textSize="16sp" />
             </LinearLayout>
-
         </androidx.cardview.widget.CardView>
 
-        <!-- 复制功能按钮区域标题 -->
+        <!-- 串码条形码卡片 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@color/card_background"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:cardUseCompatPadding="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/barcode_card_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/manualBarcodeBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="12dp"
+                        android:background="@drawable/bg_btn_copy"
+                        android:minWidth="0dp"
+                        android:minHeight="44dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/action_manual_barcode"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/barcodeHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/barcode_hint"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/barcodeContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/barcodeImageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="128dp"
+                        android:background="@drawable/bg_barcode_display"
+                        android:contentDescription="@string/barcode_image_description"
+                        android:padding="12dp"
+                        android:scaleType="fitCenter" />
+
+                    <TextView
+                        android:id="@+id/barcodeValueTv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:textColor="@color/text_primary"
+                        android:textIsSelectable="true"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📄 快速复制"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"
+            android:layout_marginStart="4dp"
             android:layout_marginBottom="16dp"
-            android:layout_marginStart="4dp" />
+            android:text="@string/quick_copy_title"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
+        <!-- 快速复制 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical">
 
-            <!-- 第一行按钮 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:layout_marginBottom="12dp"
+                android:gravity="center"
                 android:orientation="horizontal">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copyAll"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制全部信息按钮"
-                    android:minHeight="54dp"
-                    android:text="📋 复制全部"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_all"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
+                    android:textStyle="bold" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copySsid1"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制 WiFi 名称按钮"
-                    android:minHeight="54dp"
-                    android:text="📡 WiFi 名称"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_wifi_name"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
-
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:layout_marginBottom="12dp"
+                android:gravity="center"
                 android:orientation="horizontal">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copyUseradminpw"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制登录密码按钮"
-                    android:minHeight="54dp"
-                    android:text="🔑 登录密码"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_login_password"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
+                    android:textStyle="bold" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copyPassword"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制 WiFi 密码按钮"
-                    android:minHeight="54dp"
-                    android:text="🔐 WiFi 密码"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_wifi_password"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
-
+                    android:textStyle="bold" />
             </LinearLayout>
-
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -391,47 +453,40 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copySn"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制光猫串码按钮"
-                    android:minHeight="54dp"
-                    android:text="🏷️ 光猫串码"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_serial"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
+                    android:textStyle="bold" />
 
-                <Button
+                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/copymodelSn"
                     android:layout_width="0dp"
                     android:layout_height="54dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_copy"
-                    android:contentDescription="复制型号和串码按钮"
-                    android:minHeight="54dp"
-                    android:text="📦 型号和串码"
+                    android:elevation="3dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/copy_model_serial"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:elevation="3dp"
-                    android:stateListAnimator="@null" />
-
+                    android:textStyle="bold" />
             </LinearLayout>
-
         </LinearLayout>
 
-        <!-- 底部间距 -->
         <View
             android:layout_width="match_parent"
             android:layout_height="40dp" />
-
     </LinearLayout>
-
 </ScrollView>

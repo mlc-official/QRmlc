@@ -1,30 +1,31 @@
 package com.qrscaner.qrmlc
 
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.PersistableBundle
 
 /**
- * 剪贴板工具类：复制文本到剪贴板
+ * 剪贴板工具类。密码、串码等凭据应标记为敏感内容，避免被系统预览展示。
  */
 object ClipboardUtils {
-    /**
-     * 复制文本到系统剪贴板
-     * @param context 上下文
-     * @param text 要复制的文本内容
-     * @param label 剪贴板标签（可自定义，比如"WIFI密码"）
-     * @return Boolean 是否复制成功
-     */
-    fun copyTextToClipboard(context: Context, text: String, label: String = "复制的文本"): Boolean {
+    fun copyTextToClipboard(
+        context: Context,
+        text: String,
+        label: String = "复制的文本",
+        sensitive: Boolean = false
+    ): Boolean {
         if (text.isEmpty()) return false
 
-        // 获取系统剪贴板管理器
         val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        // 创建剪贴板数据
         val clipData = ClipData.newPlainText(label, text)
-        // 设置到剪贴板
+        if (sensitive) {
+            clipData.description.extras = PersistableBundle().apply {
+                putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+            }
+        }
         clipboardManager.setPrimaryClip(clipData)
-
         return true
     }
 }

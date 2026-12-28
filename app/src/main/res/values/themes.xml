@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.QRmlc" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_start</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/success</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 
-    <style name="Theme.QRmlc" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.QRmlc.Scanner" parent="Theme.QRmlc">
+        <item name="android:windowBackground">@color/black</item>
+    </style>
 </resources>

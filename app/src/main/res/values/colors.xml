@@ -1,56 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 基础颜色 -->
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="light_blue_400">#FF29B6F6</color>
-    <color name="light_blue_600">#FF039BE5</color>
-    <color name="gray_400">#FFBDBDBD</color>
-    <color name="gray_600">#FF757575</color>
-    
-    <!-- 主色调 - 现代蓝色渐变 -->
+    <color name="black">#FF000000</color>
+
+    <!-- 主色调 -->
     <color name="primary_start">#4A90E2</color>
     <color name="primary_end">#357ABD</color>
     <color name="primary_dark">#2C5AA0</color>
-    <color name="accent">#FF6B6B</color>
-    
-    <!-- 背景色 -->
+
+    <!-- 背景与文字 -->
     <color name="background_light">#F8F9FA</color>
-    <color name="surface_white">#FFFFFF</color>
     <color name="card_background">#FFFFFF</color>
-    
-    <!-- 文本颜色 -->
     <color name="text_primary">#1A1A2E</color>
     <color name="text_secondary">#4A4A68</color>
-    <color name="text_hint">#9999AB</color>
-    
+    <color name="text_hint">#8A8AA3</color>
+    <color name="input_border">#CBD5E1</color>
+
     <!-- 功能色 -->
     <color name="success">#10B981</color>
     <color name="success_light">#D1FAE5</color>
-    <color name="info">#3B82F6</color>
-    <color name="info_light">#DBEAFE</color>
-    <color name="warning">#F59E0B</color>
-    <color name="warning_light">#FEF3C7</color>
-    <color name="error">#EF4444</color>
-    <color name="error_light">#FEE2E2</color>
-    
-    <!-- 渐变色 -->
-    <color name="gradient_blue_start">#667EEA</color>
-    <color name="gradient_blue_end">#764BA2</color>
     <color name="gradient_green_start">#10B981</color>
     <color name="gradient_green_end">#059669</color>
-    <color name="gradient_orange_start">#F59E0B</color>
-    <color name="gradient_orange_end">#D97706</color>
-    <color name="gradient_red_start">#EF4444</color>
-    <color name="gradient_red_end">#DC2626</color>
-    
-    <!-- 阴影色 -->
-    <color name="shadow_light">#1A000000</color>
-    <color name="shadow_medium">#25000000</color>
-    <color name="shadow_dark">#30000000</color>
+    <color name="info">#3B82F6</color>
+    <color name="info_light">#DBEAFE</color>
+    <color name="error">#EF4444</color>
 </resources>
