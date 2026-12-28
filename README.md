@@ -19,9 +19,29 @@
 .\gradlew.bat :app:assembleDebug
 .\gradlew.bat :app:testDebugUnitTest
 .\gradlew.bat :app:lintDebug
+.\gradlew.bat :app:assembleRelease
+.\gradlew.bat :app:bundleRelease
 ```
 
 Debug APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`。
+
+## Release 签名
+
+Release 构建会读取项目根目录的 `keystore.properties`（本机文件，已从 Git 忽略）。首次配置时复制 `keystore.properties.example`，填写密钥路径、别名和密码，并把签名密钥放在已忽略的 `signing/` 目录中。
+
+```properties
+storeFile=signing/qrmlc-release.jks
+storePassword=你的密钥库密码
+keyAlias=qrmlc-release
+keyPassword=你的密钥密码
+```
+
+配置完成后：
+
+- `.\gradlew.bat :app:assembleRelease` 生成已签名 APK：`app/build/outputs/apk/release/app-release.apk`
+- `.\gradlew.bat :app:bundleRelease` 生成已签名 AAB：`app/build/outputs/bundle/release/app-release.aab`
+
+`signing/`、`keystore.properties`、APK 和 AAB 均不会提交到 Git。签名密钥与密码必须离线备份；密钥丢失后将无法用同一签名发布应用更新。
 
 ## 代码结构
 
@@ -58,4 +78,4 @@ Debug APK 输出在 `app/build/outputs/apk/debug/app-debug.apk`。
 
 - 自动 WiFi 连接使用系统网络建议 API，最终是否连接由系统决定；提交失败或开放网络会回退到手动连接指引。
 - 相机预览页面为了保持取景框方向固定为竖屏；Android 16 大屏设备可能忽略方向限制。
-- 当前未配置 Release 签名；发布前请在本地或 CI 中配置安全签名，并补充真机回归测试。
+- 发布前仍应使用真实设备回归测试相机扫码、相册识别和 WiFi 连接建议。

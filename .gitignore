@@ -22,6 +22,7 @@ Thumbs.db
 *.aab
 
 # Signing files and local secrets
+signing/
 *.jks
 *.keystore
 *.p12
