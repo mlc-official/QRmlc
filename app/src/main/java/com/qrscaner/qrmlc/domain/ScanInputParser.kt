@@ -1,6 +1,5 @@
 package com.qrscaner.qrmlc.domain
 
-import java.net.URI
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.util.Locale
@@ -34,6 +33,10 @@ object ScanInputParser {
     private val macPlainRegex = Regex("^[0-9A-F]{12}$")
     private val whitespaceRegex = Regex("\\s+")
     private const val GPON_HOST = "download.189cube.com"
+    private val gponAuthorityRegex = Regex(
+        "^${Regex.escape(GPON_HOST)}(?::\\d{1,5})?$",
+        RegexOption.IGNORE_CASE
+    )
 
     fun normalizeOpticalModemSn(input: String): String? {
         val value = input.trim().uppercase(Locale.ROOT)
@@ -61,19 +64,31 @@ object ScanInputParser {
 
     /**
      * 仅接受 download.189cube.com 的 http/https 配置链接。
-     * 使用标准 URL 解码，支持参数值中的 %XX、=、& 以及重复参数中的第一个值。
+     * 二维码内容由设备直接拼接，参数值中可能包含未编码的空格等字面字符，
+     * 因此不使用严格的 java.net.URI 解析，而是先校验协议与主机名，再手动截取查询串。
+     * 支持参数值中的 %XX、=、& 以及重复参数中的第一个值。
      */
     fun parseGponLink(rawText: String): GponConfig? {
-        val uri = try {
-            URI(rawText.trim())
-        } catch (_: Exception) {
-            return null
-        }
-        val scheme = uri.scheme?.lowercase(Locale.ROOT)
+        val text = rawText.trim()
+        val schemeSeparator = text.indexOf("://")
+        if (schemeSeparator <= 0) return null
+        val scheme = text.substring(0, schemeSeparator).lowercase(Locale.ROOT)
         if (scheme != "http" && scheme != "https") return null
-        if (!GPON_HOST.equals(uri.host, ignoreCase = true)) return null
 
-        val params = parseQuery(uri.rawQuery) ?: return null
+        val afterScheme = text.substring(schemeSeparator + 3)
+        val queryStart = afterScheme.indexOf('?')
+        val fragmentStart = afterScheme.indexOf('#')
+        if (queryStart < 0) return null
+        if (fragmentStart in 0 until queryStart) return null
+
+        val authority = afterScheme.substring(0, queryStart).substringBefore('/')
+        if (!gponAuthorityRegex.matches(authority)) return null
+
+        val rawQuery = afterScheme.substring(
+            queryStart + 1,
+            if (fragmentStart >= 0) fragmentStart else afterScheme.length
+        )
+        val params = parseQuery(rawQuery) ?: return null
         val ssid = params["ssid1"]?.trim().orEmpty()
         val serialNumber = params["sn"]?.trim().orEmpty()
         if (ssid.isEmpty() || serialNumber.isEmpty()) return null
@@ -104,7 +119,8 @@ object ScanInputParser {
 
     private fun decode(value: String): String? {
         return try {
-            URLDecoder.decode(value, StandardCharsets.UTF_8.name())
+            // 设备二维码里的参数值通常是直接拼接的原始文本，'+' 是字面字符而非空格。
+            URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8.name())
         } catch (_: IllegalArgumentException) {
             null
         }

@@ -41,10 +41,40 @@ class ScanInputParserTest {
     fun parseGponLink_rejectsLookalikeHostWrongSchemeAndMissingRequiredFields() {
         assertNull(ScanInputParser.parseGponLink("https://evil.example/?next=download.189cube.com&ssid1=x&sn=y"))
         assertNull(ScanInputParser.parseGponLink("https://download.189cube.com.evil.example/?ssid1=x&sn=y"))
+        assertNull(ScanInputParser.parseGponLink("https://download.189cube.com@evil.example/?ssid1=x&sn=y"))
         assertNull(ScanInputParser.parseGponLink("ftp://download.189cube.com/?ssid1=x&sn=y"))
         assertNull(ScanInputParser.parseGponLink("https://download.189cube.com/?ssid1=x"))
         assertNull(ScanInputParser.parseGponLink("https://download.189cube.com/?sn=y"))
         assertNull(ScanInputParser.parseGponLink("not a url"))
+    }
+
+    @Test
+    fun parseGponLink_acceptsLiteralSpacesInParameters() {
+        val link = "https://download.189cube.com/clientdownload" +
+            "?ssid1=ChinaNet-Zjfd&password=fkyfrw5t&useradminpw=5cvyc" +
+            "&model=EchoLife HN8145V&sn=94E7EA-3485194E7EA7F3991"
+
+        val config = ScanInputParser.parseGponLink(link)
+
+        requireNotNull(config)
+        assertEquals("ChinaNet-Zjfd", config.ssid)
+        assertEquals("fkyfrw5t", config.password)
+        assertEquals("5cvyc", config.loginPassword)
+        assertEquals("EchoLife HN8145V", config.model)
+        assertEquals("94E7EA-3485194E7EA7F3991", config.serialNumber)
+    }
+
+    @Test
+    fun parseGponLink_keepsPlusSignsAndOtherLiteralCharacters() {
+        val link = "https://download.189cube.com/qr" +
+            "?ssid1=ChinaNet+Home&password=a+b%2Bc&model=HN8145V[V2]&sn=ABC123"
+
+        val config = ScanInputParser.parseGponLink(link)
+
+        requireNotNull(config)
+        assertEquals("ChinaNet+Home", config.ssid)
+        assertEquals("a+b+c", config.password)
+        assertEquals("HN8145V[V2]", config.model)
     }
 
     @Test
