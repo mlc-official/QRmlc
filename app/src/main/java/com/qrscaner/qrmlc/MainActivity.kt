@@ -16,16 +16,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanOptions
 import com.qrscaner.qrmlc.data.ScanRecord
-import com.qrscaner.qrmlc.data.ScanRecordType
 import com.qrscaner.qrmlc.databinding.ActivityMainBinding
 import com.qrscaner.qrmlc.databinding.DialogManualEntryBinding
 import com.qrscaner.qrmlc.ui.MainEvent
 import com.qrscaner.qrmlc.ui.MainUiState
 import com.qrscaner.qrmlc.ui.MainViewModel
 import com.qrscaner.qrmlc.ui.ManualAddOutcome
+import com.qrscaner.qrmlc.ui.ScanRecordText
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -50,18 +48,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private val barcodeLauncher = registerForActivityResult(ScanContract()) { result ->
-        val contents = result.contents
-        if (contents == null) {
+    private val barcodeLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode != RESULT_OK) {
             Toast.makeText(this, R.string.toast_scan_cancelled, Toast.LENGTH_SHORT).show()
         } else {
-            viewModel.onScanResult(contents, result.formatName.orEmpty())
+            val contents = result.data?.getStringExtra(CustomScannerActivity.EXTRA_SCAN_RESULT)
+            if (contents == null) {
+                Toast.makeText(this, R.string.toast_scan_cancelled, Toast.LENGTH_SHORT).show()
+            } else {
+                viewModel.onScanResult(
+                    contents,
+                    result.data?.getStringExtra(
+                        CustomScannerActivity.EXTRA_SCAN_RESULT_FORMAT
+                    ).orEmpty()
+                )
+            }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        SystemBars.enableEdgeToEdge(this, lightSystemBarIcons = true)
+        SystemBars.enableEdgeToEdge(
+            this,
+            lightSystemBarIcons = !SystemBars.isNightMode(this)
+        )
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         SystemBars.applyInsetsPadding(binding.root)
@@ -102,6 +114,26 @@ class MainActivity : AppCompatActivity() {
         val state = renderData.state
         binding.scannedTv.text = state.message.ifBlank { getString(R.string.result_placeholder) }
 
+        binding.ssidRow.isVisible = state.ssid.isNotBlank()
+        binding.ssidValueTv.text = state.ssid
+        binding.passwordRow.isVisible = state.password.isNotBlank()
+        binding.passwordValueTv.text = state.password
+        binding.loginPasswordRow.isVisible = state.loginPassword.isNotBlank()
+        binding.loginPasswordValueTv.text = state.loginPassword
+        binding.modelRow.isVisible = state.model.isNotBlank()
+        binding.modelValueTv.text = state.model
+        binding.serialNumberRow.isVisible = state.serialNumber.isNotBlank()
+        binding.serialValueTv.text = state.serialNumber
+        binding.macRow.isVisible = state.macAddress.isNotBlank()
+        binding.macValueTv.text = state.macAddress
+        binding.detailsContainer.isVisible =
+            state.ssid.isNotBlank() ||
+                state.password.isNotBlank() ||
+                state.loginPassword.isNotBlank() ||
+                state.model.isNotBlank() ||
+                state.serialNumber.isNotBlank() ||
+                state.macAddress.isNotBlank()
+
         if (state.qrVisible && renderData.qrCode != null) {
             binding.qrCodeImageView.setImageBitmap(renderData.qrCode)
             binding.qrCodeImageView.isVisible = true
@@ -125,7 +157,7 @@ class MainActivity : AppCompatActivity() {
         binding.savedSnTextView.text = renderData.latestRecord?.let { record ->
             getString(
                 R.string.saved_record_format,
-                getString(recordTypeLabel(record.type)),
+                getString(ScanRecordText.typeLabelRes(record.type)),
                 record.value
             )
         } ?: getString(R.string.no_saved_record)
@@ -136,18 +168,13 @@ class MainActivity : AppCompatActivity() {
         setButtonEnabled(binding.copySsid1, state.ssid.isNotBlank())
         setButtonEnabled(binding.copyUseradminpw, state.loginPassword.isNotBlank())
         setButtonEnabled(binding.copyPassword, state.password.isNotBlank())
+        setButtonEnabled(binding.copyModel, state.model.isNotBlank())
         setButtonEnabled(binding.copySn, state.serialNumber.isNotBlank())
+        setButtonEnabled(binding.copyMac, state.macAddress.isNotBlank())
         setButtonEnabled(
             binding.copymodelSn,
             state.model.isNotBlank() || state.serialNumber.isNotBlank()
         )
-    }
-
-    private fun recordTypeLabel(type: ScanRecordType): Int {
-        return when (type) {
-            ScanRecordType.OPTICAL_MODEM_SN -> R.string.record_type_optical_modem_sn
-            ScanRecordType.STB_MAC -> R.string.record_type_stb_mac
-        }
     }
 
     private fun setButtonEnabled(button: View, enabled: Boolean) {
@@ -177,10 +204,19 @@ class MainActivity : AppCompatActivity() {
         binding.copySn.setOnClickListener {
             copyText(viewModel.uiState.value.serialNumber, getString(R.string.label_serial))
         }
+        binding.copyModel.setOnClickListener {
+            copyText(viewModel.uiState.value.model, getString(R.string.label_modem_model))
+        }
+        binding.copyMac.setOnClickListener {
+            copyText(viewModel.uiState.value.macAddress, getString(R.string.label_stb_mac))
+        }
         binding.copymodelSn.setOnClickListener { copyModelAndSn() }
 
         binding.addSnBtn.setOnClickListener { showAddSnDialog() }
         binding.historyListBtn.setOnClickListener {
+            startActivity(Intent(this@MainActivity, HistoryActivity::class.java))
+        }
+        binding.recentRecordCard.setOnClickListener {
             startActivity(Intent(this@MainActivity, HistoryActivity::class.java))
         }
     }
@@ -196,18 +232,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun launchScanner() {
-        val options = ScanOptions().apply {
-            setCaptureActivity(CustomScannerActivity::class.java)
-            setDesiredBarcodeFormats(
-                ScanOptions.QR_CODE +
-                    ScanOptions.CODE_128 +
-                    ScanOptions.EAN_13
-            )
-            setPrompt(getString(R.string.scanner_prompt))
-            setBeepEnabled(true)
-            setOrientationLocked(true)
-        }
-        barcodeLauncher.launch(options)
+        barcodeLauncher.launch(Intent(this, CustomScannerActivity::class.java))
     }
 
     private fun showAddSnDialog() {

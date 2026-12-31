@@ -5,36 +5,40 @@
     <string name="main_title">光猫扫码助手</string>
     <string name="mode_title">📷 智能识别模式</string>
     <string name="mode_description">自动识别并保存：\n• 光猫串码（6 位十六进制前缀-十六进制序列，如 18AACA-4485118AACA8C4628）\n• 机顶盒 MAC 地址（XX:XX:XX:XX:XX:XX）\n• 光猫配置二维码（解析 WiFi 与串码）\n• 光猫串码或机顶盒 MAC 可生成 CODE 128 条形码\n• 普通二维码（仅展示内容）</string>
-    <string name="action_manual_add">✏️ 手动添加</string>
-    <string name="action_history">📋 查看历史</string>
-    <string name="latest_record_label">最近保存的记录</string>
-    <string name="no_saved_record">暂无保存记录</string>
-    <string name="result_placeholder">扫描结果将显示在此</string>
-    <string name="action_scan">🔍 扫描</string>
-    <string name="action_generate">📱 生成</string>
-    <string name="action_connect">📶 连接</string>
-    <string name="quick_copy_title">📄 快速复制</string>
-    <string name="copy_all">📋 复制全部</string>
-    <string name="copy_wifi_name">📡 WiFi 名称</string>
-    <string name="copy_login_password">🔑 登录密码</string>
-    <string name="copy_wifi_password">🔐 WiFi 密码</string>
-    <string name="copy_serial">🏷️ 光猫串码</string>
-    <string name="copy_model_serial">📦 型号和串码</string>
+    <string name="action_manual_add">手动添加</string>
+    <string name="action_history">历史</string>
+    <string name="latest_record_label">最近保存</string>
+    <string name="no_saved_record">暂无记录</string>
+    <string name="result_placeholder">扫描结果将显示在这里</string>
+    <string name="action_scan">扫描</string>
+    <string name="action_generate">生成 WiFi 二维码</string>
+    <string name="action_connect">连接 WiFi</string>
+    <string name="quick_copy_title">快速复制</string>
+    <string name="copy_all">复制全部</string>
+    <string name="copy_wifi_name">WiFi 名称</string>
+    <string name="copy_login_password">登录密码</string>
+    <string name="copy_wifi_password">WiFi 密码</string>
+    <string name="copy_serial">光猫串码</string>
+    <string name="copy_model_serial">复制型号和串码</string>
+    <string name="copy_action">复制</string>
     <string name="qr_image_description">WiFi 二维码图片</string>
     <string name="saved_record_format">%1$s：%2$s</string>
+    <string name="config_parsed_summary">光猫配置已解析并保存</string>
 
     <!-- 记录类型 -->
     <string name="record_type_optical_modem_sn">光猫串码</string>
     <string name="record_type_stb_mac">机顶盒 MAC</string>
+    <string name="record_type_optical_modem_config">光猫配置</string>
 
     <!-- 扫码与提示 -->
     <string name="toast_scan_cancelled">已取消扫码</string>
     <string name="toast_sn_saved">光猫串码已保存</string>
     <string name="toast_mac_saved">机顶盒 MAC 地址已保存</string>
+    <string name="toast_gpon_config_saved">光猫配置已保存</string>
     <string name="toast_save_failed">保存失败：%1$s</string>
     <string name="unknown_error">未知错误</string>
-    <string name="scan_sn_saved_message">检测到光猫串码并已保存：\n%1$s</string>
-    <string name="scan_mac_saved_message">检测到机顶盒 MAC 地址并已保存：\n%1$s</string>
+    <string name="scan_sn_saved_message">光猫串码已保存到历史记录</string>
+    <string name="scan_mac_saved_message">机顶盒 MAC 已保存到历史记录</string>
     <string name="scan_result_qr">二维码文本内容：\n%1$s</string>
     <string name="scan_result_product">商品条码（%1$s）：\n%2$s</string>
     <string name="scan_result_code128">物流条码（CODE_128）：\n%1$s</string>
@@ -56,6 +60,8 @@
     <string name="label_model_serial">型号和串码</string>
     <string name="label_all_info">全部信息</string>
     <string name="label_scan_result">扫码结果</string>
+    <string name="label_modem_model">光猫型号</string>
+    <string name="label_stb_mac">机顶盒 MAC</string>
     <string name="field_wifi_name">WiFi名称：%1$s</string>
     <string name="field_wifi_password">WiFi密码：%1$s</string>
     <string name="field_login_password">登录密码：%1$s</string>
@@ -78,9 +84,9 @@
     <string name="wifi_manual_guidance_open">未能自动提交开放网络连接请求，请手动连接：\n\n1. 打开手机的系统 WiFi 设置\n2. 选择网络：%1$s（开放网络，无密码）</string>
 
     <!-- 串码条形码 -->
-    <string name="barcode_card_title">🏷️ 串码 / MAC 条形码</string>
+    <string name="barcode_card_title">串码 / MAC 条形码</string>
     <string name="action_manual_barcode">手动输入</string>
-    <string name="barcode_hint">扫描到光猫串码或机顶盒 MAC 后会自动生成；也可点击“手动输入”进行转换。</string>
+    <string name="barcode_hint">扫描到光猫串码或机顶盒 MAC 后可在这里生成条形码。</string>
     <string name="barcode_image_description">光猫串码或机顶盒 MAC 条形码</string>
     <string name="barcode_value">条码内容：%1$s</string>
     <string name="toast_barcode_generated">条形码已生成</string>
@@ -112,13 +118,13 @@
     <string name="history_count">共 %1$d 条记录</string>
     <string name="history_count_zero">共 0 条记录</string>
     <string name="history_empty_title">暂无历史记录</string>
-    <string name="history_empty_hint">扫描或手动添加的光猫串码、机顶盒 MAC 会显示在这里。</string>
+    <string name="history_empty_hint">扫描记录和手动添加的记录会显示在这里。</string>
     <string name="history_copy">复制</string>
     <string name="history_delete">删除</string>
     <string name="history_deleted">记录已删除</string>
 
     <!-- 扫码页面 -->
-    <string name="scanner_prompt">将二维码或条码放入框内</string>
+    <string name="scanner_prompt">将二维码或条码放入框内，双指捏合可缩放</string>
     <string name="scanner_back">返回</string>
     <string name="scanner_back_description">返回主界面</string>
     <string name="scanner_switch_camera">切换</string>
@@ -134,4 +140,15 @@
     <string name="scanner_no_back_camera">未检测到后置摄像头</string>
     <string name="scanner_switch_failed">切换摄像头失败</string>
     <string name="scanner_torch_failed">手电筒操作失败，请检查设备是否支持</string>
+    <string name="scanner_camera_permission_denied">需要相机权限才能扫码</string>
+    <string name="scanner_camera_start_failed">相机启动失败，请重试</string>
+    <string name="scanner_flashlight_off">关闭手电</string>
+    <string name="history_undo">撤销</string>
+    <string name="history_search_hint">搜索内容、SSID 或串码</string>
+    <string name="history_filter_all">全部</string>
+    <string name="history_filter_config">光猫配置</string>
+    <string name="history_filter_serial">光猫串码</string>
+    <string name="history_filter_mac">机顶盒 MAC</string>
+    <string name="history_filter_empty_title">没有匹配的记录</string>
+    <string name="history_filter_empty_hint">换个关键词或筛选条件试试。</string>
 </resources>

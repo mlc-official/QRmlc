@@ -27,4 +27,10 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
             repository.clear()
         }
     }
+
+    fun restore(record: ScanRecord) {
+        viewModelScope.launch {
+            repository.restore(record)
+        }
+    }
 }

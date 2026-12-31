@@ -1,6 +1,6 @@
 package com.qrscaner.qrmlc.domain
 
-import java.net.URLDecoder
+import java.io.ByteArrayOutputStream
 import java.nio.charset.StandardCharsets
 import java.util.Locale
 
@@ -37,6 +37,13 @@ object ScanInputParser {
         "^${Regex.escape(GPON_HOST)}(?::\\d{1,5})?$",
         RegexOption.IGNORE_CASE
     )
+    // 只有 “&key=” 形式才视为参数分隔符；未编码的 & 作为参数值内容保留。
+    private val parameterBoundaryRegex = Regex("&(?=[A-Za-z0-9_.~%-]+=)")
+    private val ssidKeys = arrayOf("ssid1", "ssid")
+    private val passwordKeys = arrayOf("password", "passwd", "wifi_password", "wifipassword")
+    private val loginPasswordKeys = arrayOf("useradminpw", "adminpw", "admin_password", "adminpassword")
+    private val modelKeys = arrayOf("model", "device_model", "devicemodel")
+    private val serialNumberKeys = arrayOf("sn", "serial_number", "serialnumber")
 
     fun normalizeOpticalModemSn(input: String): String? {
         val value = input.trim().uppercase(Locale.ROOT)
@@ -66,7 +73,9 @@ object ScanInputParser {
      * 仅接受 download.189cube.com 的 http/https 配置链接。
      * 二维码内容由设备直接拼接，参数值中可能包含未编码的空格等字面字符，
      * 因此不使用严格的 java.net.URI 解析，而是先校验协议与主机名，再手动截取查询串。
-     * 支持参数值中的 %XX、=、& 以及重复参数中的第一个值。
+     * 参数名大小写不敏感并兼容常见别名；参数值中的 %XX、+、&、# 等字面字符都会保留，
+     * 非法或不完整的 % 转义按字面字符处理；重复参数取第一个值。
+     * 串码会按与手动输入相同的规则校验格式并统一转为大写。
      */
     fun parseGponLink(rawText: String): GponConfig? {
         val text = rawText.trim()
@@ -77,52 +86,85 @@ object ScanInputParser {
 
         val afterScheme = text.substring(schemeSeparator + 3)
         val queryStart = afterScheme.indexOf('?')
-        val fragmentStart = afterScheme.indexOf('#')
         if (queryStart < 0) return null
-        if (fragmentStart in 0 until queryStart) return null
 
         val authority = afterScheme.substring(0, queryStart).substringBefore('/')
         if (!gponAuthorityRegex.matches(authority)) return null
 
-        val rawQuery = afterScheme.substring(
-            queryStart + 1,
-            if (fragmentStart >= 0) fragmentStart else afterScheme.length
-        )
+        // 配置链接没有真正的 fragment，'#' 视为参数值的一部分，不再截断后续参数。
+        val rawQuery = afterScheme.substring(queryStart + 1)
         val params = parseQuery(rawQuery) ?: return null
-        val ssid = params["ssid1"]?.trim().orEmpty()
-        val serialNumber = params["sn"]?.trim().orEmpty()
-        if (ssid.isEmpty() || serialNumber.isEmpty()) return null
+        val ssid = firstParam(params, *ssidKeys).orEmpty()
+        val serialNumber = firstParam(params, *serialNumberKeys)
+            ?.let { normalizeOpticalModemSn(it) }
+            ?: return null
+        if (ssid.isEmpty()) return null
 
         return GponConfig(
             ssid = ssid,
-            password = params["password"].orEmpty(),
-            loginPassword = params["useradminpw"].orEmpty(),
-            model = params["model"].orEmpty(),
+            password = firstParam(params, *passwordKeys).orEmpty(),
+            loginPassword = firstParam(params, *loginPasswordKeys).orEmpty(),
+            model = firstParam(params, *modelKeys).orEmpty(),
             serialNumber = serialNumber
         )
+    }
+
+    private fun firstParam(params: Map<String, String>, vararg keys: String): String? {
+        return keys.firstNotNullOfOrNull { params[it] }
     }
 
     private fun parseQuery(rawQuery: String?): Map<String, String>? {
         if (rawQuery.isNullOrBlank()) return null
         val result = linkedMapOf<String, String>()
-        for (part in rawQuery.split('&')) {
+        for (part in rawQuery.split(parameterBoundaryRegex)) {
             if (part.isEmpty()) continue
             val separator = part.indexOf('=')
             val rawKey = if (separator >= 0) part.substring(0, separator) else part
             val rawValue = if (separator >= 0) part.substring(separator + 1) else ""
-            val key = decode(rawKey) ?: return null
-            val value = decode(rawValue) ?: return null
+            val key = decode(rawKey).trim().lowercase(Locale.ROOT)
+            val value = decode(rawValue)
             if (key.isNotEmpty()) result.putIfAbsent(key, value)
         }
         return result.ifEmpty { null }
     }
 
-    private fun decode(value: String): String? {
-        return try {
-            // 设备二维码里的参数值通常是直接拼接的原始文本，'+' 是字面字符而非空格。
-            URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8.name())
-        } catch (_: IllegalArgumentException) {
-            null
+    /**
+     * 容错的 UTF-8 百分号解码：'+' 按字面字符保留，
+     * 连续且合法的 %XX 按 UTF-8 字节解码，非法或不完整的 % 转义原样保留。
+     */
+    private fun decode(value: String): String {
+        if (!value.contains('%')) return value
+        val result = StringBuilder(value.length)
+        val pendingBytes = ByteArrayOutputStream()
+
+        fun flushPendingBytes() {
+            if (pendingBytes.size() > 0) {
+                result.append(String(pendingBytes.toByteArray(), StandardCharsets.UTF_8))
+                pendingBytes.reset()
+            }
         }
+
+        var index = 0
+        while (index < value.length) {
+            val character = value[index]
+            val isEscape = character == '%' &&
+                index + 2 < value.length &&
+                value[index + 1].isHexDigit() &&
+                value[index + 2].isHexDigit()
+            if (isEscape) {
+                pendingBytes.write(value.substring(index + 1, index + 3).toInt(16))
+                index += 3
+            } else {
+                flushPendingBytes()
+                result.append(character)
+                index++
+            }
+        }
+        flushPendingBytes()
+        return result.toString()
+    }
+
+    private fun Char.isHexDigit(): Boolean {
+        return this in '0'..'9' || this in 'a'..'f' || this in 'A'..'F'
     }
 }

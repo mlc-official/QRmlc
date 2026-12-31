@@ -102,7 +102,7 @@ class MainViewModel(
         val gponConfig = ScanInputParser.parseGponLink(rawText)
         if (gponConfig != null) {
             applyGponConfig(gponConfig)
-            saveRecord(ScanRecordType.OPTICAL_MODEM_SN, gponConfig.serialNumber, R.string.toast_sn_saved)
+            saveConfigRecord(gponConfig)
             return
         }
 
@@ -113,10 +113,7 @@ class MainViewModel(
                 MainUiState(
                     serialNumber = serialNumber,
                     barcodeContent = serialNumber,
-                    message = getApplication<Application>().getString(
-                        R.string.scan_sn_saved_message,
-                        serialNumber
-                    )
+                    message = getApplication<Application>().getString(R.string.scan_sn_saved_message)
                 )
             }
             generateBarcode(serialNumber, notifyOnFailure = false)
@@ -131,10 +128,7 @@ class MainViewModel(
                 MainUiState(
                     macAddress = macAddress,
                     barcodeContent = macAddress,
-                    message = getApplication<Application>().getString(
-                        R.string.scan_mac_saved_message,
-                        macAddress
-                    )
+                    message = getApplication<Application>().getString(R.string.scan_mac_saved_message)
                 )
             }
             generateBarcode(macAddress, notifyOnFailure = false)
@@ -239,7 +233,7 @@ class MainViewModel(
                 model = config.model,
                 serialNumber = config.serialNumber,
                 barcodeContent = config.serialNumber,
-                message = formatGponSummary(config)
+                message = getApplication<Application>().getString(R.string.config_parsed_summary)
             )
         }
         generateBarcode(config.serialNumber, notifyOnFailure = false)
@@ -327,6 +321,20 @@ class MainViewModel(
         }
     }
 
+    private fun saveConfigRecord(config: GponConfig) {
+        viewModelScope.launch {
+            try {
+                repository.addGponConfig(config)
+                emitToast(R.string.toast_gpon_config_saved)
+            } catch (exception: Exception) {
+                emitToast(
+                    R.string.toast_save_failed,
+                    exception.message ?: getApplication<Application>().getString(R.string.unknown_error)
+                )
+            }
+        }
+    }
+
     private fun showManualWifiGuidance() {
         val state = _uiState.value
         val guidance = if (state.password.isBlank()) {
@@ -355,27 +363,6 @@ class MainViewModel(
             "CODE_128" -> app.getString(R.string.scan_result_code128, rawText)
             else -> app.getString(R.string.scan_result_other, normalizedFormat, rawText)
         }
-    }
-
-    private fun formatGponSummary(config: GponConfig): String {
-        val app = getApplication<Application>()
-        return buildList {
-            add(app.getString(R.string.config_parsed_title))
-            add("")
-            add(app.getString(R.string.message_wifi_name, config.ssid))
-            if (config.password.isNotBlank()) {
-                add(app.getString(R.string.message_wifi_password, config.password))
-            }
-            if (config.loginPassword.isNotBlank()) {
-                add(app.getString(R.string.message_login_password, config.loginPassword))
-            }
-            if (config.model.isNotBlank()) {
-                add(app.getString(R.string.message_modem_model, config.model))
-            }
-            add(app.getString(R.string.message_modem_sn, config.serialNumber))
-            add("")
-            add(app.getString(R.string.config_parsed_footer))
-        }.joinToString("\n")
     }
 
     private fun emitToast(@StringRes resourceId: Int, vararg args: Any) {

@@ -3,25 +3,26 @@
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
 
-    <!-- 主色调 -->
-    <color name="primary_start">#4A90E2</color>
-    <color name="primary_end">#357ABD</color>
-    <color name="primary_dark">#2C5AA0</color>
+    <!-- 主色：简洁工具风只保留一个蓝色主色 -->
+    <color name="primary_start">#2563EB</color>
+    <color name="primary_end">#2563EB</color>
+    <color name="primary_dark">#1D4ED8</color>
 
     <!-- 背景与文字 -->
-    <color name="background_light">#F8F9FA</color>
+    <color name="background_light">#F4F5F7</color>
     <color name="card_background">#FFFFFF</color>
-    <color name="text_primary">#1A1A2E</color>
-    <color name="text_secondary">#4A4A68</color>
-    <color name="text_hint">#8A8AA3</color>
-    <color name="input_border">#CBD5E1</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="input_border">#D1D5DB</color>
+    <color name="divider">#E5E7EB</color>
 
-    <!-- 功能色 -->
-    <color name="success">#10B981</color>
-    <color name="success_light">#D1FAE5</color>
-    <color name="gradient_green_start">#10B981</color>
-    <color name="gradient_green_end">#059669</color>
-    <color name="info">#3B82F6</color>
-    <color name="info_light">#DBEAFE</color>
-    <color name="error">#EF4444</color>
+    <!-- 功能色：降低饱和度，仅做状态提示 -->
+    <color name="success">#15803D</color>
+    <color name="success_light">#F0FDF4</color>
+    <color name="gradient_green_start">#2563EB</color>
+    <color name="gradient_green_end">#2563EB</color>
+    <color name="info">#2563EB</color>
+    <color name="info_light">#EFF6FF</color>
+    <color name="error">#DC2626</color>
 </resources>

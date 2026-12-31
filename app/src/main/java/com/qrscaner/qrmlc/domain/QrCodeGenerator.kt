@@ -11,7 +11,7 @@ object QrCodeGenerator {
         return try {
             val hints = mapOf(
                 EncodeHintType.CHARACTER_SET to "UTF-8",
-                EncodeHintType.MARGIN to 1,
+                EncodeHintType.MARGIN to 4,
                 EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M
             )
             val matrix = MultiFormatWriter().encode(

@@ -23,8 +23,8 @@ android {
         applicationId = "com.qrscaner.qrmlc"
         minSdk = 33
         targetSdk = 36
-        versionCode = 27
-        versionName = "10.3"
+        versionCode = 35
+        versionName = "10.11"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -75,7 +75,11 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.recyclerview)
-    implementation(libs.scanner)
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

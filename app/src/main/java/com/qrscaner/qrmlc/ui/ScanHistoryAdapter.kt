@@ -5,9 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.qrscaner.qrmlc.R
 import com.qrscaner.qrmlc.data.ScanRecord
-import com.qrscaner.qrmlc.data.ScanRecordType
 import com.qrscaner.qrmlc.databinding.ItemScanRecordBinding
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -44,13 +42,8 @@ class ScanHistoryAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(record: ScanRecord) {
-            binding.recordType.setText(
-                when (record.type) {
-                    ScanRecordType.OPTICAL_MODEM_SN -> R.string.record_type_optical_modem_sn
-                    ScanRecordType.STB_MAC -> R.string.record_type_stb_mac
-                }
-            )
-            binding.recordValue.text = record.value
+            binding.recordType.setText(ScanRecordText.typeLabelRes(record.type))
+            binding.recordValue.text = ScanRecordText.content(binding.root.context, record)
             binding.recordTime.text = dateFormatter.format(Date(record.timestamp))
             binding.copyButton.setOnClickListener { onCopy(record) }
             binding.deleteButton.setOnClickListener { onDelete(record) }

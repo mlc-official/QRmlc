@@ -1,6 +1,8 @@
 package com.qrscaner.qrmlc
 
 import android.app.Activity
+import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.view.View
 import androidx.core.view.ViewCompat
@@ -12,6 +14,11 @@ import androidx.core.view.updatePadding
  * targetSdk 35+ 强制 edge-to-edge，这里统一处理内容与系统栏/刘海区域的避让。
  */
 object SystemBars {
+    fun isNightMode(context: Context): Boolean {
+        return (context.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
     fun enableEdgeToEdge(activity: Activity, lightSystemBarIcons: Boolean) {
         WindowCompat.setDecorFitsSystemWindows(activity.window, false)
         @Suppress("DEPRECATION")
